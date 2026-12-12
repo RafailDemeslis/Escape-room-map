@@ -4017,6 +4017,12 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_MAP_VIEW = {
+  lat: 50,
+  lng: 15,
+  zoom: 4
+};
+
+const LEGACY_DEFAULT_MAP_VIEW = {
   lat: 37.9838,
   lng: 23.7275,
   zoom: 12
@@ -4025,6 +4031,7 @@ const DEFAULT_MAP_VIEW = {
 let currentUser = null;
 let currentProfile = null;
 let authInitialized = false;
+let shouldAutoFitMapToRooms = true;
 
 function isInAppBrowser() {
   const ua = navigator.userAgent || "";
@@ -4557,7 +4564,29 @@ function isOnlineEscapeRoom(room) {
 }
 
 function hasRenderableMapCoordinates(room) {
-  return isValidCoordinate(Number(room?.Lat), -90, 90) && isValidCoordinate(Number(room?.Lon), -180, 180);
+  const lat = room?.Lat;
+  const lon = room?.Lon;
+  if (lat === null || lat === undefined || lon === null || lon === undefined) return false;
+  if (String(lat).trim() === '' || String(lon).trim() === '') return false;
+  return isValidCoordinate(Number(lat), -90, 90) && isValidCoordinate(Number(lon), -180, 180);
+}
+
+function fitMapToRoomData(rooms) {
+  if (!shouldAutoFitMapToRooms) return;
+
+  const points = rooms
+    .filter(room => !isOnlineEscapeRoom(room) && hasRenderableMapCoordinates(room))
+    .map(room => [Number(room.Lat), Number(room.Lon)]);
+  if (!points.length) return;
+
+  shouldAutoFitMapToRooms = false;
+  const bounds = L.latLngBounds(points);
+  if (points.length === 1 || bounds.getSouthWest().equals(bounds.getNorthEast())) {
+    map.setView(points[0], DEFAULT_MAP_VIEW.zoom + 4);
+    return;
+  }
+
+  map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
 }
 
 function getOnlineRoomCountry(room) {
@@ -8311,10 +8340,27 @@ const Storage = {
     const saved = getStoredValue(STORAGE_KEYS.mapState);
     if (saved) {
       const state = JSON.parse(saved);
-      map.setView([state.lat, state.lng], state.zoom);
-      return;
+      const hasValidState = isValidCoordinate(Number(state.lat), -90, 90)
+        && isValidCoordinate(Number(state.lng), -180, 180)
+        && Number.isFinite(Number(state.zoom));
+
+      if (hasValidState) {
+        const isDefaultView = [DEFAULT_MAP_VIEW, LEGACY_DEFAULT_MAP_VIEW].some(defaultView =>
+          Math.abs(Number(state.lat) - defaultView.lat) < 0.0001
+          && Math.abs(Number(state.lng) - defaultView.lng) < 0.0001
+          && Math.abs(Number(state.zoom) - defaultView.zoom) < 0.001
+        );
+
+        shouldAutoFitMapToRooms = isDefaultView;
+        map.setView(
+          isDefaultView ? [DEFAULT_MAP_VIEW.lat, DEFAULT_MAP_VIEW.lng] : [Number(state.lat), Number(state.lng)],
+          isDefaultView ? DEFAULT_MAP_VIEW.zoom : Number(state.zoom)
+        );
+        return;
+      }
     }
 
+    shouldAutoFitMapToRooms = true;
     map.setView([DEFAULT_MAP_VIEW.lat, DEFAULT_MAP_VIEW.lng], DEFAULT_MAP_VIEW.zoom);
   },
 
@@ -8505,6 +8551,7 @@ async function loadEscapeRooms() {
   if (data.length === 0) {
     data = await cacheAllEscapeRooms();
   }
+  fitMapToRoomData(data);
 
   // Extract filter values
   const categories = [...document.getElementById("category").selectedOptions]
