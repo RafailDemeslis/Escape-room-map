@@ -33,10 +33,10 @@
   <meta property="twitter:image" content="https://escapermap.com/logo.png">
 
   <!-- Leaflet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <!-- Marker clustering -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 
   <!-- Your CSS -->
   <style>
@@ -411,13 +411,194 @@ body {
 }
 
 .profile-field input,
-.profile-field select {
+.profile-field select,
+.profile-field textarea {
   width: 100%;
   padding: 10px;
   border: 2px solid #555;
   border-radius: 8px;
   background: #111;
   color: var(--text-color);
+}
+
+.profile-room-import {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.profile-room-import .inline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.profile-room-import .inline-actions button {
+  flex: 1 1 150px;
+}
+
+.my-rooms-matched-list {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.my-rooms-status {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.played-rooms-table-header,
+.played-rooms-table-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1.15fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+}
+
+.played-rooms-table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(16, 16, 16, 0.95);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.played-room-manager-header,
+.played-room-manager-item {
+  display: grid;
+  grid-template-columns: 1.25fr 1.15fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.played-room-manager-header {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 16, 16, 0.95);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.played-rooms-table-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+.played-room-manager-item,
+.import-preview-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.played-room-manager-item {
+  grid-template-columns: 1.25fr 1.15fr auto;
+}
+
+#roomsImportPreviewList {
+  --preview-name-width: 52%;
+  --preview-company-width: 38%;
+  --preview-row-height: 48px;
+}
+
+.import-preview-item {
+  grid-template-columns: minmax(150px, var(--preview-name-width)) minmax(130px, var(--preview-company-width)) minmax(90px, auto);
+  align-items: stretch;
+}
+
+.played-room-manager-item:last-child,
+.import-preview-item:last-child {
+  border-bottom: none;
+}
+
+.played-room-manager-item input,
+.import-preview-item input,
+.import-preview-item textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #101010;
+  color: var(--text-color);
+}
+
+.cell-resize-wrap {
+  position: relative;
+}
+
+.cell-resize-wrap::after {
+  content: "↔↕";
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.cell-resize-wrap:hover::after,
+.cell-resize-wrap:focus-within::after {
+  opacity: 1;
+}
+
+.list-cell-input {
+  width: 100%;
+  min-height: var(--preview-row-height);
+  max-height: 300px;
+  padding: 8px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #101010;
+  color: var(--text-color);
+  resize: both;
+  overflow: auto;
+  line-height: 1.25;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.import-preview-item .preview-cell {
+  resize: both;
+}
+
+.import-preview-actions {
+  align-items: center;
+}
+
+.played-room-manager-actions,
+.import-preview-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.played-room-manager-empty,
+.import-preview-empty {
+  color: #aaa;
+  font-size: 13px;
+  margin: 0;
 }
 
 .photo-preview {
@@ -3021,6 +3202,7 @@ body.sidebar-open {
           <select id="graphDataScope">
             <option value="filtered">Current filtered rooms</option>
             <option value="all">All approved rooms</option>
+            <option value="played">My played rooms</option>
           </select>
 
           <label for="graphCategoryFilter">Categories to include</label>
@@ -3212,6 +3394,7 @@ body.sidebar-open {
   <div id="userAvatar" class="user-avatar" title="Click for menu"></div>
   <div id="avatarDropdown" class="avatar-dropdown">
     <button id="profileBtn">Profile</button>
+    <button id="playedRoomsBtn">Played Rooms</button>
     <button id="savedPlansBtn">Saved Plans</button>
     <button id="wishlistBtn">Wishlist</button>
     <button id="submittedRoomsBtn">Submitted Rooms</button>
@@ -3246,6 +3429,27 @@ body.sidebar-open {
       <div class="profile-field">
         <label>Or choose a default avatar</label>
         <div class="default-avatar-list" id="defaultAvatarList"></div>
+      </div>
+      <div class="profile-field profile-room-import">
+        <label>My played escape rooms</label>
+        <small style="display:block; margin-bottom: 8px; color: #ccc;">Import from Excel/file or plain text. Rooms not found will be submitted as pending for review.</small>
+
+        <label for="myRoomsFileInput">Upload file (.xlsx, .xls, .txt, .csv, .json)</label>
+        <input id="myRoomsFileInput" type="file" accept=".xlsx,.xls,.txt,.csv,.json">
+
+        <label for="myRoomsTextInput" style="margin-top: 10px;">Or paste text list</label>
+        <textarea id="myRoomsTextInput" rows="4" placeholder="Room Name - Company"></textarea>
+
+        <div class="inline-actions">
+          <button id="myRoomsImportFileBtn" class="btn-map" type="button">Import file</button>
+          <button id="myRoomsImportTextBtn" class="btn-map" type="button">Import text</button>
+          <button id="openPlayedRoomsManagerBtn" class="btn-map" type="button">Manage played rooms</button>
+        </div>
+
+        <div id="myRoomsStatus" class="my-rooms-status"></div>
+
+        <label style="margin-top: 10px;">Matched played rooms</label>
+        <div id="myRoomsMatchedList" class="my-rooms-matched-list"></div>
       </div>
       <div class="page-actions">
         <button id="profileCancel" class="btn-cancel" type="button">Cancel</button>
@@ -3283,6 +3487,19 @@ body.sidebar-open {
       <div class="page-actions">
         <button id="submittedRoomsRefresh" class="btn-map" type="button">Refresh</button>
         <button id="submittedRoomsBack" class="btn-cancel" type="button">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="playedRoomsPage" class="page-overlay" hidden>
+    <div class="page-card">
+      <h3>Played Rooms</h3>
+      <div id="playedRoomsManagerStatus" class="my-rooms-status"></div>
+      <div id="playedRoomsManagerList" style="max-height: calc(100vh - 260px); overflow-y: auto; margin-bottom: 12px;"></div>
+      <div class="page-actions">
+        <button id="playedRoomsExportTxt" class="btn-map" type="button">Export TXT</button>
+        <button id="playedRoomsExportXlsx" class="btn-map" type="button">Export XLSX</button>
+        <button id="playedRoomsBack" class="btn-cancel" type="button">Back</button>
       </div>
     </div>
   </div>
@@ -3492,6 +3709,55 @@ body.sidebar-open {
     <div style="display: flex; gap: 10px; justify-content: flex-end;">
       <button id="closeConfirmationModal" style="background: #0d0d0d; color: rgb(250, 244, 244); border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Close</button>
       <button id="viewSubmittedRooms" style="background: #27b622; color: rgb(240, 235, 235); border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">View Submitted Rooms</button>
+    </div>
+  </div>
+</div>
+
+<div id="roomsImportSummaryModal" class="page-overlay" style="display: none;">
+  <div class="page-card" style="max-width: 540px;">
+    <h3 style="margin-bottom: 12px;">Played Rooms Import Summary</h3>
+    <div id="roomsImportSummaryBody" style="background: rgba(0,0,0,0.18); border-radius: 10px; padding: 12px; margin-bottom: 14px;"></div>
+    <div class="page-actions">
+      <button id="closeRoomsImportSummaryModal" class="btn-save" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="roomsImportPreviewModal" class="page-overlay" style="display: none;">
+  <div class="page-card" style="max-width: 860px;">
+    <h3 style="margin-bottom: 8px;">Review Imported Rooms</h3>
+    <div id="roomsImportPreviewMeta" style="color:#ccc; font-size:12px; margin-bottom: 10px;"></div>
+    <div id="roomsImportColumnMapping" style="display:none; margin-bottom: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; background: rgba(0,0,0,0.15);">
+      <div style="font-size:12px; color:#ddd; margin-bottom:8px;">Select which columns represent room name and company.</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div>
+          <label for="importNameColumnSelect" style="display:block; margin-bottom:4px; font-size:12px;">Name column</label>
+          <select id="importNameColumnSelect"></select>
+        </div>
+        <div>
+          <label for="importCompanyColumnSelect" style="display:block; margin-bottom:4px; font-size:12px;">Company column</label>
+          <select id="importCompanyColumnSelect"></select>
+        </div>
+      </div>
+    </div>
+    <div id="roomsImportSizeControls" style="margin-bottom: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; background: rgba(0,0,0,0.12);">
+      <div style="font-size:12px; color:#ddd; margin-bottom:8px;">Adjust cell size and column width.</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+        <label style="font-size:12px; color:#ddd;">Name width
+          <input id="previewNameWidthRange" type="range" min="30" max="75" value="52">
+        </label>
+        <label style="font-size:12px; color:#ddd;">Company width
+          <input id="previewCompanyWidthRange" type="range" min="20" max="60" value="38">
+        </label>
+        <label style="font-size:12px; color:#ddd;">Row height
+          <input id="previewRowHeightRange" type="range" min="36" max="140" value="48">
+        </label>
+      </div>
+    </div>
+    <div id="roomsImportPreviewList" style="max-height: 360px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px;"></div>
+    <div class="page-actions">
+      <button id="roomsImportPreviewCancel" class="btn-cancel" type="button">Cancel</button>
+      <button id="roomsImportPreviewConfirm" class="btn-save" type="button">Import</button>
     </div>
   </div>
 </div>
@@ -3723,8 +3989,8 @@ body.sidebar-open {
   </div>
 
 <!-- Scripts -->
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -3861,6 +4127,17 @@ function openProfilePage() {
   document.getElementById("profilePhotoFile").value = "";
   renderProfilePreview();
   renderAvatarOptions();
+
+  cacheAllRoomsForMatching().then(() => {
+    buildRoomIndex(getRoomsForMatching());
+    displayPlayedRooms();
+  }).catch(error => {
+    console.error("Failed to preload full rooms for profile display:", error);
+    displayPlayedRooms();
+  });
+
+  displayPlayedRooms();
+  showMyRoomsStatus("", "info");
 }
 
 function closeProfilePage() {
@@ -3929,7 +4206,7 @@ async function saveProfileChanges() {
 }
 
 function showPageOverlay(pageId) {
-  const pages = ["profilePage", "savedPlansPage", "wishlistPage", "submittedRoomsPage"];
+  const pages = ["profilePage", "playedRoomsPage", "savedPlansPage", "wishlistPage", "submittedRoomsPage"];
   pages.forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -4339,7 +4616,7 @@ function createOnlineRoomRow(room) {
 }
 
 function filterOnlineRoomsByQuery(rooms, query) {
-  const normalizedQuery = String(query || '').trim().toLowerCase();
+  const normalizedQuery = normalizeString(query);
   if (!normalizedQuery) return rooms;
 
   return rooms.filter(room => {
@@ -4350,7 +4627,7 @@ function filterOnlineRoomsByQuery(rooms, query) {
       getOnlineRoomCategoryLabel(room)
     ];
 
-    return searchableFields.some(value => String(value || '').toLowerCase().includes(normalizedQuery));
+    return searchableFields.some(value => normalizeString(value).includes(normalizedQuery));
   });
 }
 
@@ -4536,6 +4813,10 @@ function parseRoomDuration(room) {
 }
 
 function getGraphSourceRooms(scope) {
+  if (scope === 'played') {
+    return getPlayedRoomRecords();
+  }
+
   if (scope === 'filtered') {
     if (cachedFilteredRooms.length > 0) return cachedFilteredRooms;
   }
@@ -4593,7 +4874,9 @@ function populateGraphYearFilter() {
   if (!select) return;
 
   const previousSelection = new Set(getSelectedGraphYears().map(String));
-  const years = [...new Set(cachedAllRooms.map(parseRoomYear).filter(year => year !== null))].sort((a, b) => a - b);
+  const activeScope = document.getElementById('graphDataScope')?.value || 'filtered';
+  const scopeRooms = getGraphSourceRooms(activeScope);
+  const years = [...new Set(scopeRooms.map(parseRoomYear).filter(year => year !== null))].sort((a, b) => a - b);
 
   const minInput = document.getElementById('graphYearMinRange');
   const maxInput = document.getElementById('graphYearMaxRange');
@@ -4623,6 +4906,7 @@ function populateGraphYearFilter() {
 
     updateGraphYearRangeReadout();
   } else if (readout) {
+    select.innerHTML = '';
     readout.textContent = 'All years';
   }
 }
@@ -5055,8 +5339,8 @@ function setupHeatmapCompareMode(compareCategories, rooms) {
       renderer: L.canvas({ padding: 0.5 })
     }).setView(map.getCenter(), map.getZoom());
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri, OpenStreetMap contributors, and the GIS User Community'
     }).addTo(compareMap);
 
     if (points.length) {
@@ -5599,6 +5883,83 @@ const STORAGE_KEYS_PLAYED = {
   playedRooms: "escapeRoom:playedRooms"
 };
 
+let allRoomsStatusCache = null;
+let cachedAllRoomsForMatching = [];
+
+function getPlayedRoomsStorageKey() {
+  return `${getStoragePrefix()}playedRooms:${getUserStorageSuffix()}`;
+}
+
+function getPlayedRoomsMetaStorageKey() {
+  return `${getStoragePrefix()}playedRoomsMeta:${getUserStorageSuffix()}`;
+}
+
+function loadPlayedRoomsMeta() {
+  const saved = localStorage.getItem(getPlayedRoomsMetaStorageKey());
+  if (!saved) return {};
+  try {
+    const parsed = JSON.parse(saved);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (error) {
+    console.error("Failed to parse played rooms metadata:", error);
+    return {};
+  }
+}
+
+function savePlayedRoomsMeta(meta) {
+  localStorage.setItem(getPlayedRoomsMetaStorageKey(), JSON.stringify(meta || {}));
+}
+
+async function getAllRoomsForDuplicateCheck(forceRefresh = false) {
+  if (!forceRefresh && Array.isArray(allRoomsStatusCache) && allRoomsStatusCache.length > 0) {
+    return allRoomsStatusCache;
+  }
+
+  try {
+    const { data, error } = await db
+      .from("Escape_Rooms")
+      .select('id,Status,Operational,Company,"Escape room",Category,Duration,"Year of S",Lat,Lon,Address,website')
+      .limit(10000);
+    if (error) {
+      console.error("Failed to load rooms for duplicate check:", error);
+      return [];
+    }
+    allRoomsStatusCache = Array.isArray(data) ? data : [];
+    return allRoomsStatusCache;
+  } catch (err) {
+    console.error("Unexpected duplicate-check load error:", err);
+    return [];
+  }
+}
+
+async function cacheAllRoomsForMatching() {
+  if (cachedAllRoomsForMatching.length > 0) return cachedAllRoomsForMatching;
+
+  const rows = await getAllRoomsForDuplicateCheck();
+  cachedAllRoomsForMatching = Array.isArray(rows) ? rows : [];
+  return cachedAllRoomsForMatching;
+}
+
+function getRoomsForMatching() {
+  if (cachedAllRoomsForMatching.length > 0) return cachedAllRoomsForMatching;
+  if (Array.isArray(allRoomsStatusCache) && allRoomsStatusCache.length > 0) return allRoomsStatusCache;
+  return cachedAllRooms;
+}
+
+function findDuplicateRoomAcrossStatuses(room, allRooms) {
+  const name = normalizeString(room?.name);
+  const company = normalizeString(room?.company);
+  if (!name) return null;
+
+  return allRooms.find(item => {
+    const dbName = normalizeString(item?.["Escape room"]);
+    const dbCompany = normalizeString(item?.Company);
+    if (!dbName || dbName !== name) return false;
+    if (!company) return true;
+    return dbCompany === company;
+  }) || null;
+}
+
 function parseCSV(text) {
   const lines = text.trim().split('\n');
   const headers = lines[0].toLowerCase().split(',').map(h => h.trim());
@@ -5615,6 +5976,474 @@ function parseCSV(text) {
     }
   }
   return rooms;
+}
+
+function parseCSVTable(text) {
+  return parseStructuredTextTable(text);
+}
+
+function parseDelimitedLine(line, delimiter) {
+  const values = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+      continue;
+    }
+
+    if (!inQuotes && ch === delimiter) {
+      values.push(current.trim());
+      current = '';
+      continue;
+    }
+
+    current += ch;
+  }
+
+  values.push(current.trim());
+  return values;
+}
+
+function detectTextDelimiter(lines) {
+  const candidates = [',', ';', '\t', '|'];
+  let bestDelimiter = null;
+  let bestScore = -1;
+
+  candidates.forEach(delimiter => {
+    const score = lines.reduce((sum, line) => sum + ((line.match(new RegExp(`\\${delimiter}`, 'g')) || []).length), 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestDelimiter = delimiter;
+    }
+  });
+
+  if (bestScore > 0) return bestDelimiter;
+  if (lines.some(line => /\s{2,}/.test(line))) return 'multi-space';
+  return null;
+}
+
+function splitByDetectedDelimiter(line, delimiter) {
+  if (!delimiter) return [line.trim()];
+  if (delimiter === 'multi-space') {
+    return line.split(/\s{2,}/).map(v => v.trim());
+  }
+  return parseDelimitedLine(line, delimiter);
+}
+
+function parseStructuredTextTable(text) {
+  const lines = String(text || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (lines.length < 2) return { columns: [], rows: [] };
+
+  const delimiter = detectTextDelimiter(lines);
+  if (!delimiter) return { columns: [], rows: [] };
+
+  const tokenized = lines.map(line => splitByDetectedDelimiter(line, delimiter));
+  const maxCols = tokenized.reduce((max, values) => Math.max(max, values.length), 0);
+  if (maxCols < 2) return { columns: [], rows: [] };
+
+  const widthHistogram = new Map();
+  tokenized.forEach(values => {
+    const width = values.length;
+    widthHistogram.set(width, (widthHistogram.get(width) || 0) + 1);
+  });
+
+  let dominantWidth = 0;
+  let dominantWidthCount = 0;
+  widthHistogram.forEach((count, width) => {
+    if (count > dominantWidthCount) {
+      dominantWidthCount = count;
+      dominantWidth = Number(width);
+    }
+  });
+
+  const dominantRatio = dominantWidthCount / tokenized.length;
+  if (dominantWidth < 2 || dominantRatio < 0.55) {
+    return { columns: [], rows: [] };
+  }
+
+  const firstRow = tokenized[0];
+  const firstRowLower = firstRow.map(v => String(v || '').toLowerCase());
+  const looksLikeHeader = firstRowLower.some(v => /(name|room|escape|company|brand|owner)/.test(v));
+
+  // For comma-style text, require stronger signals to avoid parsing plain prose as table rows.
+  if (!looksLikeHeader && delimiter !== 'multi-space' && dominantWidth === 2 && dominantRatio < 0.75) {
+    return { columns: [], rows: [] };
+  }
+
+  const columns = looksLikeHeader
+    ? firstRow.map((value, idx) => value || `Column ${idx + 1}`)
+    : Array.from({ length: dominantWidth }, (_, idx) => `Column ${idx + 1}`);
+
+  const startIndex = looksLikeHeader ? 1 : 0;
+  const rows = [];
+  for (let i = startIndex; i < tokenized.length; i++) {
+    const values = tokenized[i];
+    if (values.length < 2) continue;
+    const row = {};
+    columns.forEach((header, idx) => {
+      row[header] = values[idx] || '';
+    });
+    if (!Object.values(row).some(cell => String(cell || '').trim())) continue;
+    rows.push(row);
+  }
+
+  if (!rows.length) return { columns: [], rows: [] };
+
+  return { columns, rows };
+}
+
+function extractColumnsFromRows(rows) {
+  const columnSet = new Set();
+  (rows || []).forEach(row => {
+    Object.keys(row || {}).forEach(key => {
+      const normalized = String(key || '').trim();
+      if (normalized) columnSet.add(normalized);
+    });
+  });
+  return [...columnSet];
+}
+
+function guessImportColumn(columns, type) {
+  const normalized = (columns || []).map(col => ({
+    raw: col,
+    key: String(col || '').toLowerCase().trim()
+  }));
+
+  const patterns = type === 'name'
+    ? [/^name$/, /escape\s*room/, /^room$/, /title/]
+    : [/^company$/, /brand/, /owner/, /venue/];
+
+  for (const pattern of patterns) {
+    const found = normalized.find(item => pattern.test(item.key));
+    if (found) return found.raw;
+  }
+
+  return (columns || [])[type === 'name' ? 0 : 1] || '';
+}
+
+function mapRawRowsToImportRows(rawRows, nameColumn, companyColumn) {
+  return (rawRows || [])
+    .map(row => normalizeUploadedRoomRow({
+      name: row?.[nameColumn],
+      company: companyColumn ? row?.[companyColumn] : ''
+    }))
+    .filter(Boolean);
+}
+
+function getRoomNameFromRow(row) {
+  return String(
+    row?.name ??
+    row?.Name ??
+    row?.room ??
+    row?.Room ??
+    row?.["Escape room"] ??
+    ""
+  ).trim();
+}
+
+function getRoomCompanyFromRow(row) {
+  return String(
+    row?.company ??
+    row?.Company ??
+    row?.brand ??
+    row?.Brand ??
+    ""
+  ).trim();
+}
+
+function normalizeUploadedRoomRow(row) {
+  const name = getRoomNameFromRow(row);
+  const company = getRoomCompanyFromRow(row);
+  if (!name) return null;
+  return { name, company };
+}
+
+function parseRoomListTextInput(text) {
+  const trimmed = String(text || "").trim();
+  if (!trimmed) return [];
+
+  if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+    return parseJSON(trimmed).map(normalizeUploadedRoomRow).filter(Boolean);
+  }
+
+  const structured = parseStructuredTextTable(trimmed);
+  if (structured.columns.length > 0) {
+    const guessedName = guessImportColumn(structured.columns, 'name');
+    const guessedCompany = guessImportColumn(structured.columns, 'company');
+    return mapRawRowsToImportRows(structured.rows, guessedName, guessedCompany);
+  }
+
+  return extractRoomsFromText(trimmed).map(normalizeUploadedRoomRow).filter(Boolean);
+}
+
+function readFileAsText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Failed to read file as text."));
+    reader.readAsText(file);
+  });
+}
+
+function readFileAsArrayBuffer(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Failed to read file as binary data."));
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+async function parseRoomsFromUploadedFile(file) {
+  if (!file) {
+    return {
+      rows: [],
+      rawRows: [],
+      columns: [],
+      needsColumnMapping: false,
+      sourceType: 'file'
+    };
+  }
+
+  const name = String(file.name || "").toLowerCase();
+  if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+    const data = await readFileAsArrayBuffer(file);
+    const rawRows = parseXLSX(data);
+    const columns = extractColumnsFromRows(rawRows);
+    const guessedName = guessImportColumn(columns, 'name');
+    const guessedCompany = guessImportColumn(columns, 'company');
+    return {
+      rows: mapRawRowsToImportRows(rawRows, guessedName, guessedCompany),
+      rawRows,
+      columns,
+      nameColumn: guessedName,
+      companyColumn: guessedCompany,
+      needsColumnMapping: columns.length > 0,
+      sourceType: 'table'
+    };
+  }
+
+  const text = await readFileAsText(file);
+  if (name.endsWith('.txt') || name.endsWith('.tsv')) {
+    const table = parseStructuredTextTable(text);
+    if (table.columns.length > 0) {
+      const guessedName = guessImportColumn(table.columns, 'name');
+      const guessedCompany = guessImportColumn(table.columns, 'company');
+      return {
+        rows: mapRawRowsToImportRows(table.rows, guessedName, guessedCompany),
+        rawRows: table.rows,
+        columns: table.columns,
+        nameColumn: guessedName,
+        companyColumn: guessedCompany,
+        needsColumnMapping: true,
+        sourceType: 'table'
+      };
+    }
+  }
+
+  if (name.endsWith('.csv')) {
+    const table = parseCSVTable(text);
+    const guessedName = guessImportColumn(table.columns, 'name');
+    const guessedCompany = guessImportColumn(table.columns, 'company');
+    return {
+      rows: mapRawRowsToImportRows(table.rows, guessedName, guessedCompany),
+      rawRows: table.rows,
+      columns: table.columns,
+      nameColumn: guessedName,
+      companyColumn: guessedCompany,
+      needsColumnMapping: table.columns.length > 0,
+      sourceType: 'table'
+    };
+  }
+
+  if (name.endsWith('.json')) {
+    try {
+      const data = JSON.parse(text);
+      if (Array.isArray(data) && data.length > 0 && typeof data[0] === 'object') {
+        const columns = extractColumnsFromRows(data);
+        const guessedName = guessImportColumn(columns, 'name');
+        const guessedCompany = guessImportColumn(columns, 'company');
+        return {
+          rows: mapRawRowsToImportRows(data, guessedName, guessedCompany),
+          rawRows: data,
+          columns,
+          nameColumn: guessedName,
+          companyColumn: guessedCompany,
+          needsColumnMapping: columns.length > 0,
+          sourceType: 'table'
+        };
+      }
+    } catch (jsonError) {
+      console.log("JSON table parsing failed, using text parser.", jsonError);
+    }
+  }
+
+  return {
+    rows: parseRoomListTextInput(text),
+    rawRows: [],
+    columns: [],
+    needsColumnMapping: false,
+    sourceType: 'text'
+  };
+}
+
+let pendingImportRows = [];
+let pendingImportSourceLabel = "";
+let pendingImportRawRows = [];
+let pendingImportColumns = [];
+let pendingImportNameColumn = "";
+let pendingImportCompanyColumn = "";
+
+function applyImportPreviewSizing() {
+  const list = document.getElementById("roomsImportPreviewList");
+  const nameRange = document.getElementById("previewNameWidthRange");
+  const companyRange = document.getElementById("previewCompanyWidthRange");
+  const rowHeightRange = document.getElementById("previewRowHeightRange");
+  if (!list || !nameRange || !companyRange || !rowHeightRange) return;
+
+  let nameWidth = Number(nameRange.value || 52);
+  let companyWidth = Number(companyRange.value || 38);
+  const rowHeight = Math.max(36, Math.min(180, Number(rowHeightRange.value || 48)));
+
+  const maxCombinedWidth = 88;
+  const totalWidth = nameWidth + companyWidth;
+  if (totalWidth > maxCombinedWidth && totalWidth > 0) {
+    const scale = maxCombinedWidth / totalWidth;
+    nameWidth = Math.round(nameWidth * scale);
+    companyWidth = Math.round(companyWidth * scale);
+  }
+
+  list.style.setProperty('--preview-name-width', `${nameWidth}%`);
+  list.style.setProperty('--preview-company-width', `${companyWidth}%`);
+  list.style.setProperty('--preview-row-height', `${rowHeight}px`);
+}
+
+function renderRoomsImportPreviewList() {
+  const list = document.getElementById("roomsImportPreviewList");
+  if (!list) return;
+
+  if (!pendingImportRows.length) {
+    list.innerHTML = '<p class="import-preview-empty">No rows to import.</p>';
+    return;
+  }
+
+  const escapeHtml = (value) => String(value || "")
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  list.innerHTML = pendingImportRows.map((row, index) => `
+    <div class="import-preview-item" data-import-row-index="${index}">
+      <div class="cell-resize-wrap">
+        <textarea class="preview-cell list-cell-input" data-field="name" placeholder="Room name" rows="2">${escapeHtml(row.name)}</textarea>
+      </div>
+      <div class="cell-resize-wrap">
+        <textarea class="preview-cell list-cell-input" data-field="company" placeholder="Company" rows="2">${escapeHtml(row.company)}</textarea>
+      </div>
+      <div class="import-preview-actions">
+        <button type="button" class="btn-clear" data-action="remove">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function refreshRowsFromColumnMapping() {
+  if (!pendingImportRawRows.length || !pendingImportNameColumn) return;
+  pendingImportRows = mapRawRowsToImportRows(
+    pendingImportRawRows,
+    pendingImportNameColumn,
+    pendingImportCompanyColumn
+  );
+}
+
+function renderImportColumnMapping() {
+  const mappingContainer = document.getElementById("roomsImportColumnMapping");
+  const nameSelect = document.getElementById("importNameColumnSelect");
+  const companySelect = document.getElementById("importCompanyColumnSelect");
+  if (!mappingContainer || !nameSelect || !companySelect) return;
+
+  if (!pendingImportColumns.length || !pendingImportRawRows.length) {
+    mappingContainer.style.display = 'none';
+    nameSelect.innerHTML = '';
+    companySelect.innerHTML = '';
+    return;
+  }
+
+  mappingContainer.style.display = 'block';
+
+  nameSelect.innerHTML = pendingImportColumns
+    .map(col => `<option value="${String(col).replace(/"/g, '&quot;')}">${col}</option>`)
+    .join('');
+  companySelect.innerHTML = `<option value="">(No company column)</option>` + pendingImportColumns
+    .map(col => `<option value="${String(col).replace(/"/g, '&quot;')}">${col}</option>`)
+    .join('');
+
+  if (pendingImportNameColumn) nameSelect.value = pendingImportNameColumn;
+  if (pendingImportCompanyColumn) companySelect.value = pendingImportCompanyColumn;
+}
+
+function openRoomsImportPreview(importPayload, sourceLabel) {
+  const modal = document.getElementById("roomsImportPreviewModal");
+  const meta = document.getElementById("roomsImportPreviewMeta");
+  if (!modal || !meta) return;
+
+  const payload = Array.isArray(importPayload)
+    ? { rows: importPayload }
+    : (importPayload || {});
+
+  pendingImportRows = (payload.rows || []).map(normalizeUploadedRoomRow).filter(Boolean);
+  pendingImportSourceLabel = sourceLabel || "Unknown source";
+  pendingImportRawRows = Array.isArray(payload.rawRows) ? payload.rawRows : [];
+  pendingImportColumns = Array.isArray(payload.columns) ? payload.columns : [];
+  pendingImportNameColumn = payload.nameColumn || guessImportColumn(pendingImportColumns, 'name') || '';
+  pendingImportCompanyColumn = payload.companyColumn || guessImportColumn(pendingImportColumns, 'company') || '';
+
+  if (pendingImportRawRows.length && pendingImportColumns.length && pendingImportNameColumn) {
+    refreshRowsFromColumnMapping();
+  }
+
+  meta.textContent = `${pendingImportRows.length} row(s) parsed from ${pendingImportSourceLabel}. Edit rows before import.`;
+  renderImportColumnMapping();
+  renderRoomsImportPreviewList();
+  applyImportPreviewSizing();
+  modal.style.display = "flex";
+}
+
+function closeRoomsImportPreviewModal() {
+  const modal = document.getElementById("roomsImportPreviewModal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+  pendingImportRows = [];
+  pendingImportRawRows = [];
+  pendingImportColumns = [];
+  pendingImportNameColumn = '';
+  pendingImportCompanyColumn = '';
+}
+
+function collectRowsFromPreviewUi() {
+  const rows = [];
+  document.querySelectorAll('[data-import-row-index]').forEach(rowEl => {
+    const nameInput = rowEl.querySelector('[data-field="name"]');
+    const companyInput = rowEl.querySelector('[data-field="company"]');
+    const normalized = normalizeUploadedRoomRow({
+      name: nameInput?.value,
+      company: companyInput?.value
+    });
+    if (normalized) {
+      rows.push(normalized);
+    }
+  });
+  return rows;
 }
 
 async function parsePDF(arrayBuffer) {
@@ -5653,22 +6482,44 @@ function parseXLSX(arrayBuffer) {
 
 function extractRoomsFromText(text) {
   const rooms = [];
-  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-  
+  const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+
   lines.forEach(line => {
-    const parts = line.split(/[-–—:|]/).map(p => p.trim()).filter(Boolean);
+    if (/^https?:\/\//i.test(line)) return;
+    if (line.length > 120 || /[.!?]$/.test(line)) return;
+
+    const parts = line.split(/\s*[-–—:|,;]\s*/).map(p => p.trim()).filter(Boolean);
     if (parts.length >= 2) {
       const name = parts[0];
       const company = parts[1];
-      if (name.length > 2 && company.length > 2) {
+      if (name.length >= 3 && tokenizeNormalized(name).length >= 1) {
         rooms.push({ name, company });
       }
-    } else if (line.length > 5 && line.split(' ').length <= 6) {
+      return;
+    }
+
+    const spacedParts = line.split(/\s{2,}/).map(p => p.trim()).filter(Boolean);
+    if (spacedParts.length >= 2) {
+      rooms.push({ name: spacedParts[0], company: spacedParts[1] });
+      return;
+    }
+
+    const tokens = tokenizeNormalized(line);
+    if (tokens.length >= 2 && tokens.length <= 10 && !/^(name|company|room|escape)$/i.test(tokens[0])) {
       rooms.push({ name: line, company: '' });
     }
   });
-  
-  return rooms;
+
+  const unique = [];
+  const seen = new Set();
+  rooms.forEach(room => {
+    const key = `${normalizeString(room.name)}|${normalizeString(room.company)}`;
+    if (!normalizeString(room.name) || seen.has(key)) return;
+    seen.add(key);
+    unique.push(room);
+  });
+
+  return unique;
 }
 
 function parseJSON(text) {
@@ -5685,20 +6536,106 @@ function parseJSON(text) {
 }
 
 function normalizeString(str) {
-  return (str || "").toLowerCase().trim();
+  const normalized = String(str || "")
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’'`´]/g, '')
+    .replace(/[._/\\-]+/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .trim();
+
+  return transliterateGreekToLatin(normalized);
+}
+
+function transliterateGreekToLatin(value) {
+  let text = String(value || '').toLowerCase();
+  if (!text) return '';
+
+  const digraphs = [
+    ['ου', 'ou'], ['αι', 'ai'], ['ει', 'ei'], ['οι', 'oi'], ['υι', 'yi'],
+    ['γγ', 'ng'], ['γκ', 'gk'], ['γχ', 'nch'], ['μπ', 'b'], ['ντ', 'd'],
+    ['τσ', 'ts'], ['τζ', 'tz']
+  ];
+
+  digraphs.forEach(([source, target]) => {
+    text = text.split(source).join(target);
+  });
+
+  const charMap = {
+    'α': 'a', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'i',
+    'θ': 'th', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'x',
+    'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y',
+    'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o'
+  };
+
+  text = [...text].map(ch => charMap[ch] || ch).join('');
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function tokenizeNormalized(value) {
+  return normalizeString(value).split(' ').filter(token => token.length > 1);
 }
 
 // Build index for faster matching
 let roomIndexByName = {};
 let roomIndexByCompany = {};
+let roomLookupById = new Map();
+let roomExactNameCompanyIndex = new Map();
+let roomExactNameIndex = new Map();
+const IMPORT_MATCH_NAME_THRESHOLD = 0.48;
+const IMPORT_MATCH_NAME_ONLY_THRESHOLD = 0.78;
+const IMPORT_MATCH_COMPANY_THRESHOLD = 0.58;
+const IMPORT_MATCH_COMPANY_STRONG_THRESHOLD = 0.86;
 
-function buildRoomIndex() {
+function getStatusRank(room) {
+  const status = normalizeString(room?.Status || '');
+  if (status === 'approved') return 3;
+  if (status === 'pending') return 1;
+  if (status === 'rejected' || status === 'closed') return 0;
+  return 2;
+}
+
+function choosePreferredRoom(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+
+  const aStatus = getStatusRank(a);
+  const bStatus = getStatusRank(b);
+  if (aStatus !== bStatus) return aStatus > bStatus ? a : b;
+
+  return a;
+}
+
+function selectBestRoomFromList(rooms = []) {
+  return rooms.reduce((best, current) => choosePreferredRoom(best, current), null);
+}
+
+function buildRoomIndex(sourceRooms = getRoomsForMatching()) {
   roomIndexByName = {};
   roomIndexByCompany = {};
+  roomLookupById = new Map();
+  roomExactNameCompanyIndex = new Map();
+  roomExactNameIndex = new Map();
   
-  cachedAllRooms.forEach(room => {
+  sourceRooms.forEach(room => {
+    if (room?.id !== undefined && room?.id !== null) {
+      roomLookupById.set(String(room.id), room);
+    }
+
     const name = normalizeString(room['Escape room'] || room.Name || "");
     const company = normalizeString(room.Company || "");
+
+    if (name) {
+      const combinedKey = `${name}|${company}`;
+      roomExactNameCompanyIndex.set(
+        combinedKey,
+        choosePreferredRoom(roomExactNameCompanyIndex.get(combinedKey), room)
+      );
+      if (!roomExactNameIndex.has(name)) roomExactNameIndex.set(name, []);
+      roomExactNameIndex.get(name).push(room);
+    }
     
     if (name) {
       const nameWords = name.split(/\s+/);
@@ -5728,11 +6665,25 @@ function matchRoomWithDatabase(uploadedRoom) {
 
   if (!uploadedName && !uploadedCompany) return null;
 
+  if (uploadedName) {
+    const exactKey = `${uploadedName}|${uploadedCompany}`;
+    if (roomExactNameCompanyIndex.has(exactKey)) {
+      return roomExactNameCompanyIndex.get(exactKey);
+    }
+
+    if (!uploadedCompany && roomExactNameIndex.has(uploadedName)) {
+      const exactNameMatches = roomExactNameIndex.get(uploadedName);
+      if (exactNameMatches.length >= 1) {
+        return selectBestRoomFromList(exactNameMatches);
+      }
+    }
+  }
+
   let candidates = new Set();
   
   // Get candidates from name index
   if (uploadedName) {
-    const nameWords = uploadedName.split(/\s+/).filter(w => w.length > 2);
+    const nameWords = tokenizeNormalized(uploadedName).filter(w => w.length > 2);
     nameWords.forEach(word => {
       if (roomIndexByName[word]) {
         roomIndexByName[word].forEach(room => candidates.add(room.id));
@@ -5742,7 +6693,7 @@ function matchRoomWithDatabase(uploadedRoom) {
   
   // Get candidates from company index
   if (uploadedCompany) {
-    const companyWords = uploadedCompany.split(/\s+/).filter(w => w.length > 2);
+    const companyWords = tokenizeNormalized(uploadedCompany).filter(w => w.length > 2);
     companyWords.forEach(word => {
       if (roomIndexByCompany[word]) {
         roomIndexByCompany[word].forEach(room => candidates.add(room.id));
@@ -5750,84 +6701,189 @@ function matchRoomWithDatabase(uploadedRoom) {
     });
   }
 
+  if (candidates.size === 0) {
+    roomLookupById.forEach((_, id) => candidates.add(id));
+  }
+
   // Find best match from candidates
   let bestMatch = null;
   let bestScore = 0;
 
   candidates.forEach(roomId => {
-    const room = cachedAllRooms.find(r => r.id === roomId);
+    const room = roomLookupById.get(String(roomId));
     if (!room) return;
     
     const dbName = normalizeString(room['Escape room'] || room.Name || "");
     const dbCompany = normalizeString(room.Company || "");
     
     let score = 0;
+    let nameSimilarity = 0;
+    let companySimilarity = 0;
+    let tokenOverlap = 0;
+    let companyTokenOverlap = 0;
     
     // Calculate similarity score
     if (uploadedName && dbName) {
-      const nameOverlap = calculateStringSimilarity(uploadedName, dbName);
-      score += nameOverlap * 2; // Name match weighted higher
+      nameSimilarity = calculateStringSimilarity(uploadedName, dbName);
+      tokenOverlap = calculateTokenOverlap(tokenizeNormalized(uploadedName), tokenizeNormalized(dbName));
+      score += (nameSimilarity * 1.5) + (tokenOverlap * 0.9);
     }
     
     if (uploadedCompany && dbCompany) {
-      const companyOverlap = calculateStringSimilarity(uploadedCompany, dbCompany);
-      score += companyOverlap;
+      companySimilarity = calculateStringSimilarity(uploadedCompany, dbCompany);
+      companyTokenOverlap = calculateTokenOverlap(tokenizeNormalized(uploadedCompany), tokenizeNormalized(dbCompany));
+      score += (companySimilarity * 3.1) + (companyTokenOverlap * 1.4);
+    }
+
+    const companyLooksCompatible = !uploadedCompany || !dbCompany
+      || companySimilarity >= IMPORT_MATCH_COMPANY_THRESHOLD
+      || companyTokenOverlap >= IMPORT_MATCH_COMPANY_THRESHOLD
+      || dbCompany.includes(uploadedCompany)
+      || uploadedCompany.includes(dbCompany);
+
+    const strictAccepted = uploadedCompany
+      ? (
+          (companySimilarity >= IMPORT_MATCH_COMPANY_STRONG_THRESHOLD && (nameSimilarity >= 0.3 || tokenOverlap >= 0.3))
+          || (companyLooksCompatible && (nameSimilarity >= IMPORT_MATCH_NAME_THRESHOLD || tokenOverlap >= 0.52))
+          || nameSimilarity >= 0.92
+        )
+      : (nameSimilarity >= IMPORT_MATCH_NAME_ONLY_THRESHOLD || tokenOverlap >= 0.8);
+
+    if (!strictAccepted) {
+      return;
     }
     
+    score += getStatusRank(room) * 0.1;
+
     if (score > bestScore) {
       bestScore = score;
       bestMatch = room;
     }
   });
 
-  return bestScore > 0 ? bestMatch : null;
+  return bestScore >= 1.2 ? bestMatch : null;
 }
 
-function calculateStringSimilarity(str1, str2) {
-  const shorter = str1.length < str2.length ? str1 : str2;
-  const longer = str1.length < str2.length ? str2 : str1;
-  
-  if (longer.includes(shorter)) return 1.0;
-  
+function calculateTokenOverlap(tokensA, tokensB) {
+  if (!tokensA.length || !tokensB.length) return 0;
+  const setB = new Set(tokensB);
   let matches = 0;
-  const shorter_words = shorter.split(/\s+/);
-  const longer_words = longer.split(/\s+/);
-  
-  shorter_words.forEach(word => {
-    if (longer_words.some(w => w === word || w.includes(word) || word.includes(w))) {
+  tokensA.forEach(token => {
+    if (setB.has(token) || tokensB.some(other => other.includes(token) || token.includes(other))) {
       matches++;
     }
   });
-  
-  return matches / longer_words.length;
+  return matches / Math.max(tokensA.length, tokensB.length);
+}
+
+function calculateStringSimilarity(str1, str2) {
+  const a = normalizeString(str1);
+  const b = normalizeString(str2);
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+
+  const tokenSortedA = tokenizeNormalized(a).sort().join(' ');
+  const tokenSortedB = tokenizeNormalized(b).sort().join(' ');
+
+  const directLevenshtein = calculateLevenshteinSimilarity(a, b);
+  const tokenOrderInsensitiveLevenshtein = calculateLevenshteinSimilarity(tokenSortedA, tokenSortedB);
+  const bigramDice = calculateDiceCoefficient(a, b);
+
+  return Math.max(directLevenshtein, tokenOrderInsensitiveLevenshtein, bigramDice);
+}
+
+function calculateLevenshteinSimilarity(a, b) {
+  const left = String(a || '');
+  const right = String(b || '');
+  const leftLen = left.length;
+  const rightLen = right.length;
+  if (!leftLen && !rightLen) return 1;
+  if (!leftLen || !rightLen) return 0;
+
+  const dp = Array.from({ length: leftLen + 1 }, () => Array(rightLen + 1).fill(0));
+  for (let i = 0; i <= leftLen; i++) dp[i][0] = i;
+  for (let j = 0; j <= rightLen; j++) dp[0][j] = j;
+
+  for (let i = 1; i <= leftLen; i++) {
+    for (let j = 1; j <= rightLen; j++) {
+      const cost = left[i - 1] === right[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+    }
+  }
+
+  const distance = dp[leftLen][rightLen];
+  const maxLength = Math.max(leftLen, rightLen);
+  return maxLength === 0 ? 1 : 1 - (distance / maxLength);
+}
+
+function calculateDiceCoefficient(a, b) {
+  const left = String(a || '');
+  const right = String(b || '');
+  if (!left || !right) return 0;
+  if (left === right) return 1;
+
+  const leftBigrams = new Map();
+  for (let i = 0; i < left.length - 1; i++) {
+    const gram = left.slice(i, i + 2);
+    leftBigrams.set(gram, (leftBigrams.get(gram) || 0) + 1);
+  }
+
+  let overlap = 0;
+  for (let i = 0; i < right.length - 1; i++) {
+    const gram = right.slice(i, i + 2);
+    const count = leftBigrams.get(gram) || 0;
+    if (count > 0) {
+      overlap++;
+      leftBigrams.set(gram, count - 1);
+    }
+  }
+
+  const total = (left.length - 1) + (right.length - 1);
+  return total <= 0 ? 0 : (2 * overlap) / total;
 }
 
 function savePlayedRooms(roomIds) {
-  localStorage.setItem(STORAGE_KEYS_PLAYED.playedRooms, JSON.stringify(roomIds));
+  localStorage.setItem(getPlayedRoomsStorageKey(), JSON.stringify(roomIds || []));
 }
 
 function loadPlayedRooms() {
-  const saved = localStorage.getItem(STORAGE_KEYS_PLAYED.playedRooms);
-  return saved ? JSON.parse(saved) : [];
+  const scoped = localStorage.getItem(getPlayedRoomsStorageKey());
+  if (scoped) return JSON.parse(scoped);
+
+  const legacy = localStorage.getItem(STORAGE_KEYS_PLAYED.playedRooms);
+  if (!legacy) return [];
+
+  const parsed = JSON.parse(legacy);
+  localStorage.setItem(getPlayedRoomsStorageKey(), JSON.stringify(parsed || []));
+  return parsed || [];
 }
 
 function displayPlayedRooms() {
   const playedRoomIds = loadPlayedRooms();
   const container = document.getElementById("myRoomsMatchedList");
+  if (!container) return;
+  const sourceRooms = getRoomsForMatching().length > 0
+    ? getRoomsForMatching()
+    : (cachedAllRooms.length > 0 ? cachedAllRooms : allEscapeRooms);
   
   if (playedRoomIds.length === 0) {
     container.innerHTML = "<p style='color: #aaa; font-size: 13px; margin: 0;'>No rooms matched or uploaded yet.</p>";
     return;
   }
 
-  let html = "";
+  let html = '<div class="played-rooms-table-header"><span>Name</span><span>Company</span></div>';
   playedRoomIds.forEach(roomId => {
-    const room = allEscapeRooms.find(r => r.id === roomId);
+    const room = sourceRooms.find(r => String(r.id) === String(roomId));
     if (room) {
+      const display = getPlayedRoomDisplayInfo(room);
       html += `
-        <div style="padding: 10px; border-bottom: 1px solid #555; font-size: 13px;">
-          <strong>${room.Name || "Unknown"}</strong><br>
-          <small style="color: #aaa;">${room.Company || "Unknown Company"}</small>
+        <div class="played-rooms-table-row">
+          <span>${display.name}</span>
+          <span>${display.company}</span>
         </div>
       `;
     }
@@ -5838,61 +6894,93 @@ function displayPlayedRooms() {
 
 async function fetchEscapeallProfile(url) {
   try {
+    const normalizedUrl = String(url || '').trim();
+    if (!normalizedUrl) {
+      throw new Error("Escapeall URL is empty.");
+    }
+
+    if (!/escapeall\.gr/i.test(normalizedUrl)) {
+      throw new Error("Please provide a valid Escapeall profile URL.");
+    }
+
     // Extract user ID from URL
-    const userIdMatch = url.match(/Profile\/([a-f0-9-]+)/i);
+    const userIdMatch = normalizedUrl.match(/Profile\/([a-f0-9-]+)/i);
     if (!userIdMatch) {
       throw new Error("Invalid Escapeall URL format");
     }
     
     const userId = userIdMatch[1];
     
-    // Try to fetch profile data from Escapeall API
-    // Note: This may not work due to CORS restrictions without a backend proxy
     const apiUrl = `https://www.escapeall.gr/api/users/${userId}`;
-    
+    let rooms = [];
+
+    // First try: official API
     try {
       const response = await fetch(apiUrl);
       if (response.ok) {
         const data = await response.json();
-        
-        // Extract rooms from the profile data
-        let rooms = [];
+
         if (data.playedRooms && Array.isArray(data.playedRooms)) {
           rooms = data.playedRooms;
         } else if (data.rooms && Array.isArray(data.rooms)) {
           rooms = data.rooms;
         }
-        
-        return rooms;
+
+        if (rooms.length > 0) {
+          return rooms;
+        }
       }
     } catch (apiError) {
-      console.log("API fetch failed, attempting profile page scrape...");
+      console.log("Escapeall API fetch failed, trying HTML fallbacks...");
     }
-    
-    // Fallback: Try to fetch and parse the profile page
-    const proxyUrl = `https://cors-anywhere.herokuapp.com/${url}`;
-    const response = await fetch(proxyUrl);
-    
-    if (!response.ok) {
-      throw new Error("Failed to fetch Escapeall profile. Make sure the URL is public and accessible.");
-    }
-    
-    const html = await response.text();
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, 'text/html');
-    
-    // Look for room listings in the profile page
-    const rooms = [];
-    const roomElements = doc.querySelectorAll('[class*="room"], [class*="played"], [data-room]');
-    
-    roomElements.forEach(elem => {
-      const roomName = elem.textContent?.trim();
-      if (roomName && roomName.length > 3) {
-        rooms.push({ name: roomName, company: '' });
+
+    // Fallbacks for public profile HTML (different CORS proxies)
+    const htmlCandidates = [
+      normalizedUrl,
+      `https://corsproxy.io/?${encodeURIComponent(normalizedUrl)}`,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(normalizedUrl)}`,
+      `https://r.jina.ai/http://${normalizedUrl.replace(/^https?:\/\//i, '')}`
+    ];
+
+    for (const candidateUrl of htmlCandidates) {
+      try {
+        const response = await fetch(candidateUrl);
+        if (!response.ok) {
+          continue;
+        }
+
+        const html = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        const candidateRooms = [];
+        const roomElements = doc.querySelectorAll('[class*="room"], [class*="played"], [data-room], a[href*="/Room/"]');
+
+        roomElements.forEach(elem => {
+          const roomName = elem.textContent?.trim();
+          if (roomName && roomName.length > 3) {
+            candidateRooms.push({ name: roomName, company: '' });
+          }
+        });
+
+        const unique = [];
+        const seen = new Set();
+        candidateRooms.forEach(item => {
+          const key = normalizeString(item.name);
+          if (!key || seen.has(key)) return;
+          seen.add(key);
+          unique.push(item);
+        });
+
+        if (unique.length > 0) {
+          return unique;
+        }
+      } catch (proxyError) {
+        console.log("Escapeall HTML fallback failed for", candidateUrl, proxyError);
       }
-    });
-    
-    return rooms;
+    }
+
+    throw new Error("Failed to fetch Escapeall profile. The profile may be private or blocked by CORS. Try exporting to Excel/TXT and importing file instead.");
   } catch (error) {
     console.error("Error fetching Escapeall profile:", error);
     throw error;
@@ -5901,6 +6989,327 @@ async function fetchEscapeallProfile(url) {
 
 function initializeMyRooms() {
   displayPlayedRooms();
+}
+
+function getPlayedRoomRecords() {
+  const playedRoomIds = loadPlayedRooms();
+  if (playedRoomIds.length === 0) return [];
+  const roomSource = getRoomsForMatching().length > 0
+    ? getRoomsForMatching()
+    : (cachedAllRooms.length > 0 ? cachedAllRooms : allEscapeRooms);
+  if (!Array.isArray(roomSource) || roomSource.length === 0) return [];
+
+  const idSet = new Set(playedRoomIds.map(id => String(id)));
+  return roomSource.filter(room => idSet.has(String(room.id)));
+}
+
+function getPlayedRoomDisplayInfo(room) {
+  const meta = loadPlayedRoomsMeta();
+  const roomId = String(room?.id || "");
+  const overrides = meta[roomId] || {};
+  return {
+    id: roomId,
+    name: String(overrides.name || room?.["Escape room"] || room?.Name || "Unknown"),
+    company: String(overrides.company || room?.Company || "Unknown Company")
+  };
+}
+
+function setPlayedRoomsManagerStatus(message, type = 'info') {
+  const el = document.getElementById("playedRoomsManagerStatus");
+  if (!el) return;
+  el.textContent = message || "";
+  el.style.color = type === 'error' ? '#ff8c8c' : type === 'success' ? '#8cff8c' : '#ddd';
+}
+
+function renderPlayedRoomsManager() {
+  const list = document.getElementById("playedRoomsManagerList");
+  if (!list) return;
+
+  const rooms = getPlayedRoomRecords();
+  if (!rooms.length) {
+    list.innerHTML = '<p class="played-room-manager-empty">No played rooms yet.</p>';
+    return;
+  }
+
+  list.innerHTML = '<div class="played-room-manager-header"><span>Name</span><span>Company</span><span>Actions</span></div>' + rooms.map(room => {
+    const display = getPlayedRoomDisplayInfo(room);
+    return `
+      <div class="played-room-manager-item" data-played-room-id="${display.id}">
+        <div class="cell-resize-wrap">
+          <textarea class="list-cell-input" data-field="name" placeholder="Room name" rows="2">${display.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+        </div>
+        <div class="cell-resize-wrap">
+          <textarea class="list-cell-input" data-field="company" placeholder="Company" rows="2">${display.company.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+        </div>
+        <div class="played-room-manager-actions">
+          <button type="button" class="btn-map" data-action="save">Save</button>
+          <button type="button" class="btn-clear" data-action="remove">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function openPlayedRoomsPage() {
+  await cacheAllRoomsForMatching();
+
+  if (cachedAllRooms.length === 0) {
+    await cacheAllEscapeRooms();
+  }
+  if (allEscapeRooms.length === 0) {
+    allEscapeRooms = [...cachedAllRooms];
+  }
+
+  renderPlayedRoomsManager();
+  setPlayedRoomsManagerStatus("", "info");
+  showPageOverlay("playedRoomsPage");
+}
+
+function updatePlayedRoomMeta(roomId, name, company) {
+  const meta = loadPlayedRoomsMeta();
+  meta[String(roomId)] = {
+    name: String(name || "").trim(),
+    company: String(company || "").trim()
+  };
+  savePlayedRoomsMeta(meta);
+}
+
+function removePlayedRoom(roomId) {
+  const current = loadPlayedRooms().map(String);
+  const next = current.filter(id => id !== String(roomId));
+  savePlayedRooms(next);
+
+  const meta = loadPlayedRoomsMeta();
+  delete meta[String(roomId)];
+  savePlayedRoomsMeta(meta);
+
+  displayPlayedRooms();
+  renderPlayedRoomsManager();
+}
+
+function downloadBlob(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportPlayedRoomsAsTxt() {
+  const lines = getPlayedRoomRecords().map(room => {
+    const display = getPlayedRoomDisplayInfo(room);
+    return `${display.name} - ${display.company}`;
+  });
+  downloadBlob(lines.join('\n'), `played-rooms-${new Date().toISOString().split('T')[0]}.txt`, 'text/plain;charset=utf-8');
+}
+
+function exportPlayedRoomsAsXlsx() {
+  const rows = getPlayedRoomRecords().map(room => {
+    const display = getPlayedRoomDisplayInfo(room);
+    return {
+      Name: display.name,
+      Company: display.company,
+      RoomId: display.id
+    };
+  });
+
+  const workbook = XLSX.utils.book_new();
+  const worksheet = XLSX.utils.json_to_sheet(rows);
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Played Rooms');
+  XLSX.writeFile(workbook, `played-rooms-${new Date().toISOString().split('T')[0]}.xlsx`);
+}
+
+function showRoomsImportSummaryModal(summary) {
+  const modal = document.getElementById("roomsImportSummaryModal");
+  const body = document.getElementById("roomsImportSummaryBody");
+  if (!modal || !body || !summary) return;
+
+  const failedText = summary.failedPending > 0
+    ? `<div style="margin-top:8px;color:#ff8c8c;">${summary.failedPending} pending room(s) could not be inserted.</div>`
+    : "";
+
+  body.innerHTML = `
+    <div><strong>Source:</strong> ${summary.sourceLabel}</div>
+    <div><strong>Total parsed:</strong> ${summary.total}</div>
+    <div><strong>Matched in database:</strong> ${summary.matched}</div>
+    <div><strong>Newly added to played list:</strong> ${summary.newlyMatched}</div>
+    <div><strong>Not found in database:</strong> ${summary.unmatched}</div>
+    <div><strong>Duplicates already in DB (all statuses):</strong> ${summary.duplicatesSkipped || 0}</div>
+    <div><strong>Submitted as pending for review:</strong> ${summary.addedPending}</div>
+    ${failedText}
+  `;
+
+  modal.style.display = "flex";
+}
+
+function closeRoomsImportSummaryModal() {
+  const modal = document.getElementById("roomsImportSummaryModal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+}
+
+async function submitUnmatchedRoomsForReview(unmatchedRooms) {
+  if (!Array.isArray(unmatchedRooms) || unmatchedRooms.length === 0) {
+    return { added: 0, failed: 0, duplicates: [] };
+  }
+
+  const allRoomsForDedup = await getAllRoomsForDuplicateCheck();
+  const duplicates = [];
+  const roomsToInsert = [];
+
+  unmatchedRooms.forEach(room => {
+    const duplicate = findDuplicateRoomAcrossStatuses(room, allRoomsForDedup);
+    if (duplicate) {
+      duplicates.push({
+        room,
+        duplicateId: duplicate.id,
+        duplicateStatus: duplicate.Status || "unknown"
+      });
+      return;
+    }
+    roomsToInsert.push(room);
+  });
+
+  if (!roomsToInsert.length) {
+    return { added: 0, failed: 0, duplicates };
+  }
+
+  const payloads = roomsToInsert.map(room => ({
+    "Escape room": room.name,
+    Company: room.company || "Unknown",
+    Duration: null,
+    "Year of S": null,
+    website: null,
+    Address: null,
+    Category: null,
+    Lat: null,
+    Lon: null,
+    City: null,
+    Country: null,
+    Status: "pending",
+    Operational: "No"
+  }));
+
+  try {
+    const { data, error } = await db.from("Escape_Rooms").insert(payloads).select("id,Status,\"Escape room\",Company");
+    if (error) {
+      console.error("Failed to insert unmatched rooms:", error);
+      return { added: 0, failed: roomsToInsert.length, duplicates };
+    }
+
+    const insertedRows = Array.isArray(data) ? data : [];
+    const submissions = loadStoredSubmittedRooms();
+
+    for (const row of insertedRows) {
+      const submission = {
+        id: row?.id ? String(row.id) : `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        dbId: row?.id || null,
+        name: row?.["Escape room"] || "Unknown",
+        company: row?.Company || "Unknown",
+        address: null,
+        category: null,
+        duration: null,
+        year: null,
+        website: null,
+        status: row?.Status || "pending",
+        submittedAt: new Date().toISOString()
+      };
+
+      submissions.unshift(submission);
+      if (currentUser) {
+        await saveSubmittedRoomToDb(submission);
+      }
+    }
+
+    saveSubmittedRooms(submissions);
+
+    return {
+      added: insertedRows.length,
+      failed: Math.max(0, roomsToInsert.length - insertedRows.length),
+      duplicates
+    };
+  } catch (err) {
+    console.error("Unexpected room insert error:", err);
+    return { added: 0, failed: roomsToInsert.length, duplicates };
+  }
+}
+
+async function importPlayedRooms(rawRooms, sourceLabel) {
+  if (!Array.isArray(rawRooms) || rawRooms.length === 0) {
+    showMyRoomsStatus("No rooms were parsed from the selected source.", "error");
+    return;
+  }
+
+  showMyRoomsStatus("Importing rooms...", "info");
+
+  if (cachedAllRooms.length === 0) {
+    await cacheAllEscapeRooms();
+  }
+  const freshRows = await getAllRoomsForDuplicateCheck(true);
+  cachedAllRoomsForMatching = Array.isArray(freshRows) ? freshRows : [];
+  if (allEscapeRooms.length === 0) {
+    allEscapeRooms = [...cachedAllRooms];
+  }
+  buildRoomIndex(getRoomsForMatching());
+
+  const normalizedRooms = rawRooms
+    .map(normalizeUploadedRoomRow)
+    .filter(Boolean);
+
+  if (!normalizedRooms.length) {
+    showMyRoomsStatus("No valid room names found in your input.", "error");
+    return;
+  }
+
+  const matchedIds = [];
+  const unmatchedRooms = [];
+  const unmatchedKeySet = new Set();
+
+  normalizedRooms.forEach(room => {
+    const match = matchRoomWithDatabase(room);
+    if (match?.id) {
+      matchedIds.push(String(match.id));
+      return;
+    }
+
+    const key = `${normalizeString(room.name)}|${normalizeString(room.company)}`;
+    if (!unmatchedKeySet.has(key)) {
+      unmatchedKeySet.add(key);
+      unmatchedRooms.push(room);
+    }
+  });
+
+  const previousPlayed = loadPlayedRooms().map(id => String(id));
+  const mergedPlayed = [...new Set([...previousPlayed, ...matchedIds])];
+  const newlyMatched = mergedPlayed.length - previousPlayed.length;
+  savePlayedRooms(mergedPlayed);
+  displayPlayedRooms();
+
+  const pendingResult = await submitUnmatchedRoomsForReview(unmatchedRooms);
+  const duplicateCount = pendingResult.duplicates?.length || 0;
+  const statusText = `${matchedIds.length} matched room(s), ${pendingResult.added} submitted, ${duplicateCount} duplicate(s) skipped.`;
+  showMyRoomsStatus(statusText, "success");
+
+  populateGraphYearFilter();
+  const graphScope = document.getElementById('graphDataScope')?.value;
+  if (graphScope === 'played') {
+    window.renderRoomsStatisticsChart();
+    refreshHeatmapIfVisible();
+  }
+
+  showRoomsImportSummaryModal({
+    sourceLabel,
+    total: normalizedRooms.length,
+    matched: matchedIds.length,
+    newlyMatched,
+    unmatched: unmatchedRooms.length,
+    addedPending: pendingResult.added,
+    failedPending: pendingResult.failed,
+    duplicatesSkipped: duplicateCount
+  });
 }
 
 function initializeProfileData() {
@@ -6952,8 +8361,8 @@ const map = L.map("map", {
   renderer: L.canvas({ padding: 0.5 })
 }).setView([DEFAULT_MAP_VIEW.lat, DEFAULT_MAP_VIEW.lng], DEFAULT_MAP_VIEW.zoom);
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "© OpenStreetMap contributors"
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles © Esri, OpenStreetMap contributors, and the GIS User Community"
 }).addTo(map);
 
 const markers = L.markerClusterGroup({
@@ -7105,8 +8514,8 @@ async function loadEscapeRooms() {
   const maxDuration = parseInt(document.getElementById("maxDuration").value) || Infinity;
   const minYear = parseInt(document.getElementById("minYear").value) || 0;
   const maxYear = parseInt(document.getElementById("maxYear").value) || Infinity;
-  const company = document.getElementById("company").value.toLowerCase();
-  const escapeRoomName = document.getElementById("escapeRoomName").value.toLowerCase();
+  const company = normalizeString(document.getElementById("company").value);
+  const escapeRoomName = normalizeString(document.getElementById("escapeRoomName").value);
   const radius = parseFloat(document.getElementById("radius").value) || 0;
 
   // Apply all filters in single pass (more efficient than chaining)
@@ -7118,10 +8527,10 @@ async function loadEscapeRooms() {
     if (r["Year of S"] && (r["Year of S"] < minYear || r["Year of S"] > maxYear)) return false;
     
     // Company filter
-    if (company && !String(r.Company || '').toLowerCase().includes(company)) return false;
+    if (company && !normalizeString(r.Company || '').includes(company)) return false;
     
     // Room name filter
-    if (escapeRoomName && !String(r["Escape room"] || '').toLowerCase().includes(escapeRoomName)) return false;
+    if (escapeRoomName && !normalizeString(r["Escape room"] || '').includes(escapeRoomName)) return false;
     
     // Category filter (only if not "Any")
     if (categories.length && !hasAny) {
@@ -7604,12 +9013,12 @@ function getGoogleMapsLink(address, lat, lon) {
 
 // Update room selector
 async function updateRoomSelector() {
-  const searchTerm = document.getElementById("planSearchInput").value.toLowerCase();
+  const searchTerm = normalizeString(document.getElementById("planSearchInput").value);
   const selector = document.getElementById("roomSelector");
   
   let filtered = allEscapeRooms.filter(r => 
-    r["Escape room"].toLowerCase().includes(searchTerm) ||
-    r.Company.toLowerCase().includes(searchTerm)
+    normalizeString(r["Escape room"] || '').includes(searchTerm) ||
+    normalizeString(r.Company || '').includes(searchTerm)
   );
   
   selector.innerHTML = filtered.map(r => `
@@ -8466,10 +9875,136 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!el) return;
     const eventName = id === 'graphTopN' ? 'input' : 'change';
     el.addEventListener(eventName, () => {
+      if (id === 'graphDataScope') {
+        populateGraphYearFilter();
+      }
       window.renderRoomsStatisticsChart();
       refreshHeatmapIfVisible();
     });
   });
+
+  const playedFileInput = document.getElementById("myRoomsFileInput");
+  const importFileBtn = document.getElementById("myRoomsImportFileBtn");
+  const importEscapeallBtn = document.getElementById("myRoomsImportEscapeallBtn");
+  const importTextBtn = document.getElementById("myRoomsImportTextBtn");
+
+  if (importFileBtn) {
+    importFileBtn.onclick = async () => {
+      const file = playedFileInput?.files?.[0];
+      if (!file) {
+        showMyRoomsStatus("Select a file first.", "error");
+        return;
+      }
+
+      try {
+        const parsedPayload = await parseRoomsFromUploadedFile(file);
+        openRoomsImportPreview(parsedPayload, `File: ${file.name}`);
+      } catch (err) {
+        console.error("File import failed:", err);
+        showMyRoomsStatus(`Import failed: ${err.message}`, "error");
+      }
+    };
+  }
+
+  if (importEscapeallBtn) {
+    importEscapeallBtn.onclick = async () => {
+      const url = document.getElementById("myRoomsEscapeallUrl")?.value.trim();
+      if (!url) {
+        showMyRoomsStatus("Paste an Escapeall profile URL first.", "error");
+        return;
+      }
+
+      try {
+        showMyRoomsStatus("Fetching Escapeall profile...", "info");
+        const rooms = await fetchEscapeallProfile(url);
+        openRoomsImportPreview(rooms, "Escapeall profile");
+      } catch (err) {
+        console.error("Escapeall import failed:", err);
+        showMyRoomsStatus(`Escapeall import failed: ${err.message}`, "error");
+      }
+    };
+  }
+
+  if (importTextBtn) {
+    importTextBtn.onclick = async () => {
+      const text = document.getElementById("myRoomsTextInput")?.value || "";
+      const parsedRooms = parseRoomListTextInput(text);
+      openRoomsImportPreview(parsedRooms, "Pasted text");
+    };
+  }
+
+  const previewCancelBtn = document.getElementById("roomsImportPreviewCancel");
+  if (previewCancelBtn) {
+    previewCancelBtn.onclick = () => {
+      closeRoomsImportPreviewModal();
+    };
+  }
+
+  const previewConfirmBtn = document.getElementById("roomsImportPreviewConfirm");
+  if (previewConfirmBtn) {
+    previewConfirmBtn.onclick = async () => {
+      const rows = collectRowsFromPreviewUi();
+      if (!rows.length) {
+        showMyRoomsStatus("No valid rows left to import.", "error");
+        closeRoomsImportPreviewModal();
+        return;
+      }
+
+      closeRoomsImportPreviewModal();
+      await importPlayedRooms(rows, pendingImportSourceLabel || "Import preview");
+    };
+  }
+
+  const previewList = document.getElementById("roomsImportPreviewList");
+  if (previewList) {
+    previewList.onclick = (event) => {
+      const removeButton = event.target.closest('button[data-action="remove"]');
+      if (!removeButton) return;
+
+      const row = event.target.closest('[data-import-row-index]');
+      if (!row) return;
+      row.remove();
+    };
+  }
+
+  const nameColumnSelect = document.getElementById("importNameColumnSelect");
+  const companyColumnSelect = document.getElementById("importCompanyColumnSelect");
+  if (nameColumnSelect) {
+    nameColumnSelect.onchange = () => {
+      pendingImportNameColumn = nameColumnSelect.value;
+      refreshRowsFromColumnMapping();
+      const meta = document.getElementById("roomsImportPreviewMeta");
+      if (meta) {
+        meta.textContent = `${pendingImportRows.length} row(s) parsed from ${pendingImportSourceLabel}. Edit rows before import.`;
+      }
+      renderRoomsImportPreviewList();
+    };
+  }
+
+  if (companyColumnSelect) {
+    companyColumnSelect.onchange = () => {
+      pendingImportCompanyColumn = companyColumnSelect.value;
+      refreshRowsFromColumnMapping();
+      const meta = document.getElementById("roomsImportPreviewMeta");
+      if (meta) {
+        meta.textContent = `${pendingImportRows.length} row(s) parsed from ${pendingImportSourceLabel}. Edit rows before import.`;
+      }
+      renderRoomsImportPreviewList();
+    };
+  }
+
+  ["previewNameWidthRange", "previewCompanyWidthRange", "previewRowHeightRange"].forEach(id => {
+    const slider = document.getElementById(id);
+    if (!slider) return;
+    slider.addEventListener('input', applyImportPreviewSizing);
+  });
+
+  const closeSummaryBtn = document.getElementById("closeRoomsImportSummaryModal");
+  if (closeSummaryBtn) {
+    closeSummaryBtn.onclick = () => {
+      closeRoomsImportSummaryModal();
+    };
+  }
 
   ["graphYearMinRange", "graphYearMaxRange"].forEach(id => {
     const el = document.getElementById(id);
@@ -8658,6 +10193,11 @@ document.getElementById("profileBtn").onclick = () => {
   openProfilePage();
 };
 
+document.getElementById("playedRoomsBtn").onclick = () => {
+  document.getElementById("avatarDropdown").style.display = 'none';
+  openPlayedRoomsPage();
+};
+
 document.getElementById("savedPlansBtn").onclick = async () => {
   document.getElementById("avatarDropdown").style.display = 'none';
   await renderSavedPlansPage();
@@ -8723,6 +10263,51 @@ document.getElementById("profileCancel").onclick = () => {
 
 document.getElementById("profileSave").onclick = () => {
   saveProfileChanges();
+};
+
+document.getElementById("openPlayedRoomsManagerBtn").onclick = () => {
+  openPlayedRoomsPage();
+};
+
+document.getElementById("playedRoomsBack").onclick = () => {
+  hideAllPageOverlays();
+};
+
+document.getElementById("playedRoomsExportTxt").onclick = () => {
+  exportPlayedRoomsAsTxt();
+};
+
+document.getElementById("playedRoomsExportXlsx").onclick = () => {
+  exportPlayedRoomsAsXlsx();
+};
+
+document.getElementById("playedRoomsManagerList").onclick = (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+
+  const row = event.target.closest('[data-played-room-id]');
+  if (!row) return;
+  const roomId = row.getAttribute('data-played-room-id');
+
+  if (button.dataset.action === 'remove') {
+    removePlayedRoom(roomId);
+    setPlayedRoomsManagerStatus('Room removed from played list.', 'success');
+    return;
+  }
+
+  if (button.dataset.action === 'save') {
+    const name = row.querySelector('[data-field="name"]')?.value || "";
+    const company = row.querySelector('[data-field="company"]')?.value || "";
+    if (!name.trim()) {
+      setPlayedRoomsManagerStatus('Room name cannot be empty.', 'error');
+      return;
+    }
+
+    updatePlayedRoomMeta(roomId, name, company);
+    displayPlayedRooms();
+    renderPlayedRoomsManager();
+    setPlayedRoomsManagerStatus('Room label saved.', 'success');
+  }
 };
 
 // Fast direct room list input  
@@ -8866,10 +10451,30 @@ document.getElementById("submitConfirmationModal").onclick = (e) => {
   }
 };
 
+document.getElementById("roomsImportSummaryModal").onclick = (e) => {
+  if (e.target === document.getElementById("roomsImportSummaryModal")) {
+    closeRoomsImportSummaryModal();
+  }
+};
+
+document.getElementById("roomsImportPreviewModal").onclick = (e) => {
+  if (e.target === document.getElementById("roomsImportPreviewModal")) {
+    closeRoomsImportPreviewModal();
+  }
+};
+
 // Close modal with ESC key
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && document.getElementById("submitConfirmationModal").style.display === "flex") {
     document.getElementById("submitConfirmationModal").style.display = "none";
+  }
+
+  if (e.key === "Escape" && document.getElementById("roomsImportSummaryModal").style.display === "flex") {
+    closeRoomsImportSummaryModal();
+  }
+
+  if (e.key === "Escape" && document.getElementById("roomsImportPreviewModal").style.display === "flex") {
+    closeRoomsImportPreviewModal();
   }
 });
 
