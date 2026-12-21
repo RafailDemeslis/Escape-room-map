@@ -3173,8 +3173,10 @@ body.sidebar-open {
           <option value="Action">Action</option>
           <option value="Adventure">Adventure</option>
           <option value="Comedy">Comedy</option>
+          <option value="Historical">Historical</option>
           <option value="Horror">Horror</option>
           <option value="Kids">Kids</option>
+          <option value="Mystery">Mystery</option>
           <option value="Online">Online</option>
           <option value="Outer Space">Outer Space</option>
           <option value="Portable">Portable</option>
@@ -3212,6 +3214,8 @@ body.sidebar-open {
             <option value="Splatter">Splatter</option>
             <option value="Action">Action</option>
             <option value="Adventure">Adventure</option>
+            <option value="Historical">Historical</option>
+            <option value="Mystery">Mystery</option>
             <option value="Spooky">Spooky</option>
             <option value="Sci-fi">Sci-fi</option>
             <option value="Puzzles">Puzzles</option>
@@ -3344,8 +3348,10 @@ body.sidebar-open {
       <option value="Action">Action</option>
       <option value="Adventure">Adventure</option>
       <option value="Comedy">Comedy</option>
+      <option value="Historical">Historical</option>
       <option value="Horror">Horror</option>
       <option value="Kids">Kids</option>
+      <option value="Mystery">Mystery</option>
       <option value="Outer Space">Outer Space</option>
       <option value="Portable">Portable</option>
       <option value="Psychological horror">Psychological horror</option>
@@ -4401,6 +4407,8 @@ const GRAPH_CATEGORY_ALIASES = new Map([
   ['splatter', 'Splatter'],
   ['action', 'Action'],
   ['adventure', 'Adventure'],
+  ['historical', 'Historical'],
+  ['mystery', 'Mystery'],
   ['spooky', 'Spooky'],
   ['sci-fi', 'Sci-fi'],
   ['scifi', 'Sci-fi'],
@@ -4424,6 +4432,8 @@ const GRAPH_CATEGORY_ORDER = [
   'Splatter',
   'Action',
   'Adventure',
+  'Historical',
+  'Mystery',
   'Spooky',
   'Sci-fi',
   'Puzzles',
@@ -4441,6 +4451,8 @@ const GRAPH_CATEGORY_COLORS = {
   'Splatter': '#c0392b',
   'Action': '#e67e22',
   'Adventure': '#d35400',
+  'Historical': '#a0522d',
+  'Mystery': '#9b59b6',
   'Spooky': '#7f8c8d',
   'Sci-fi': '#2980b9',
   'Puzzles': '#16a085',
@@ -4458,6 +4470,8 @@ const GRAPH_CATEGORY_CODES = {
   'Splatter': 'SP',
   'Action': 'AC',
   'Adventure': 'AD',
+  'Historical': 'HI',
+  'Mystery': 'MY',
   'Spooky': 'SK',
   'Sci-fi': 'SF',
   'Puzzles': 'PU',
