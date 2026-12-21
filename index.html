@@ -3171,6 +3171,7 @@ body.sidebar-open {
         <label for="categoryInput">Category *<span class="multi-select-hint"> (hold Ctrl to select multiple)</span></label>
         <select id="categoryInput" multiple required>
           <option value="Action">Action</option>
+          <option value="Adventure">Adventure</option>
           <option value="Comedy">Comedy</option>
           <option value="Horror">Horror</option>
           <option value="Kids">Kids</option>
@@ -3210,6 +3211,7 @@ body.sidebar-open {
             <option value="Horror/Psychological horror">Horror/Psychological horror</option>
             <option value="Splatter">Splatter</option>
             <option value="Action">Action</option>
+            <option value="Adventure">Adventure</option>
             <option value="Spooky">Spooky</option>
             <option value="Sci-fi">Sci-fi</option>
             <option value="Puzzles">Puzzles</option>
@@ -3340,6 +3342,7 @@ body.sidebar-open {
     <select id="category" multiple>
       <option value="Any" selected>Any</option>
       <option value="Action">Action</option>
+      <option value="Adventure">Adventure</option>
       <option value="Comedy">Comedy</option>
       <option value="Horror">Horror</option>
       <option value="Kids">Kids</option>
@@ -4397,6 +4400,7 @@ const GRAPH_CATEGORY_ALIASES = new Map([
   ['horror', 'Horror/Psychological horror'],
   ['splatter', 'Splatter'],
   ['action', 'Action'],
+  ['adventure', 'Adventure'],
   ['spooky', 'Spooky'],
   ['sci-fi', 'Sci-fi'],
   ['scifi', 'Sci-fi'],
@@ -4419,6 +4423,7 @@ const GRAPH_CATEGORY_ORDER = [
   'Horror/Psychological horror',
   'Splatter',
   'Action',
+  'Adventure',
   'Spooky',
   'Sci-fi',
   'Puzzles',
@@ -4435,6 +4440,7 @@ const GRAPH_CATEGORY_COLORS = {
   'Horror/Psychological horror': '#8b0000',
   'Splatter': '#c0392b',
   'Action': '#e67e22',
+  'Adventure': '#d35400',
   'Spooky': '#7f8c8d',
   'Sci-fi': '#2980b9',
   'Puzzles': '#16a085',
@@ -4451,6 +4457,7 @@ const GRAPH_CATEGORY_CODES = {
   'Horror/Psychological horror': 'HP',
   'Splatter': 'SP',
   'Action': 'AC',
+  'Adventure': 'AD',
   'Spooky': 'SK',
   'Sci-fi': 'SF',
   'Puzzles': 'PU',
